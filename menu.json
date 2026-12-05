@@ -32,7 +32,8 @@
           "ana",
           "pareja"
         ],
-        "etiquetas": []
+        "etiquetas": [],
+        "desde_casa": true
       },
       "preparar": [
         "Compra de toda la semana (el domingo Mercadona está cerrado)",
@@ -110,7 +111,15 @@
           "ana",
           "pareja"
         ],
-        "etiquetas": []
+        "etiquetas": [],
+        "extras": [
+          {
+            "cantidad": 2,
+            "unidad": "ud",
+            "nombre": "huevos duros",
+            "producto": "huevos"
+          }
+        ]
       },
       "preparar": [
         "Esta tarde: crema (4 raciones), 3 huevos duros y ensalada de pasta para el miércoles",
@@ -170,7 +179,15 @@
         "etiquetas": [
           "sobras"
         ],
-        "nota": "Dora 80 g de taquitos de jamón en sartén sin aceite"
+        "nota": "Dora 80 g de taquitos de jamón en sartén sin aceite",
+        "extras": [
+          {
+            "cantidad": 80,
+            "unidad": "g",
+            "nombre": "taquitos de jamón serrano",
+            "producto": "jamon"
+          }
+        ]
       },
       "preparar": [
         "Antes de dormir: pasa el pollo de las fajitas a la nevera"
@@ -214,35 +231,41 @@
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "brócoli pequeño",
-          "nota": "en arbolitos"
+          "nota": "en arbolitos",
+          "producto": "brocoli"
         },
         {
           "cantidad": 2,
           "unidad": "ud",
           "nombre": "zanahorias",
-          "nota": "en rodajas finas"
+          "nota": "en rodajas finas",
+          "producto": "zanahoria"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "pimiento verde",
-          "nota": "en tiras"
+          "nota": "en tiras",
+          "producto": "pimiento-verde"
         },
         {
           "cantidad": 0.5,
           "unidad": "ud",
           "nombre": "cebolla",
-          "nota": "en tiras"
+          "nota": "en tiras",
+          "producto": "cebolla"
         },
         {
           "cantidad": 1,
           "unidad": "diente",
-          "nombre": "ajo"
+          "nombre": "ajo",
+          "producto": "ajo"
         },
         {
           "cantidad": 1,
           "unidad": "cda",
-          "nombre": "tamari"
+          "nombre": "tamari",
+          "producto": "tamari"
         },
         {
           "cantidad": 1,
@@ -253,12 +276,14 @@
           "cantidad": 2,
           "unidad": "ud",
           "nombre": "huevos",
-          "nota": "1 por persona"
+          "nota": "1 por persona",
+          "producto": "huevos"
         },
         {
           "cantidad": 6,
           "unidad": "ud",
-          "nombre": "cherrys"
+          "nombre": "cherrys",
+          "producto": "cherrys"
         }
       ],
       "pasos": [
@@ -273,7 +298,8 @@
         {
           "texto": "Haz los huevos a la plancha y ponlos encima. Acompaña con los cherrys."
         }
-      ]
+      ],
+      "corto": "Salteado"
     },
     "arroz-pollo-verduras": {
       "titulo": "Arroz con pollo y verduras",
@@ -284,33 +310,39 @@
         {
           "cantidad": 180,
           "unidad": "g",
-          "nombre": "arroz redondo"
+          "nombre": "arroz redondo",
+          "producto": "arroz"
         },
         {
           "cantidad": 400,
           "unidad": "g",
-          "nombre": "pollo en dados"
+          "nombre": "pollo en dados",
+          "producto": "pollo-dados"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
-          "nombre": "pimiento rojo"
+          "nombre": "pimiento rojo",
+          "producto": "pimiento-rojo"
         },
         {
           "cantidad": 150,
           "unidad": "g",
-          "nombre": "judías verdes"
+          "nombre": "judías verdes",
+          "producto": "judias"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "tomate",
-          "nota": "rallado"
+          "nota": "rallado",
+          "producto": "tomate"
         },
         {
           "cantidad": 2,
           "unidad": "diente",
-          "nombre": "ajo"
+          "nombre": "ajo",
+          "producto": "ajo"
         },
         {
           "cantidad": 1,
@@ -332,7 +364,8 @@
         {
           "cantidad": 550,
           "unidad": "ml",
-          "nombre": "caldo sin gluten o agua"
+          "nombre": "caldo sin gluten o agua",
+          "producto": "caldo"
         },
         {
           "cantidad": 1,
@@ -363,7 +396,8 @@
           "texto": "Reposa tapado con un paño y separa 1 ración en táper para el lunes.",
           "temporizador_min": 5
         }
-      ]
+      ],
+      "corto": "Arroz con pollo"
     },
     "gambas-calabacin": {
       "titulo": "Gambas al ajillo con espaguetis de calabacín",
@@ -374,37 +408,43 @@
         {
           "cantidad": 2,
           "unidad": "ud",
-          "nombre": "calabacines grandes"
+          "nombre": "calabacines grandes",
+          "producto": "calabacin"
         },
         {
           "cantidad": 250,
           "unidad": "g",
-          "nombre": "gambas peladas congeladas"
+          "nombre": "gambas peladas congeladas",
+          "producto": "gambas"
         },
         {
           "cantidad": 3,
           "unidad": "diente",
-          "nombre": "ajo"
+          "nombre": "ajo",
+          "producto": "ajo"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "guindilla",
           "nota": "opcional",
-          "escala": false
+          "escala": false,
+          "producto": "guindilla"
         },
         {
           "cantidad": null,
           "unidad": null,
           "nombre": "perejil",
           "nota": "al gusto",
-          "escala": false
+          "escala": false,
+          "producto": "perejil"
         },
         {
           "cantidad": 0.5,
           "unidad": "ud",
           "nombre": "limón",
-          "nota": "el zumo"
+          "nota": "el zumo",
+          "producto": "limon"
         },
         {
           "cantidad": 1,
@@ -435,7 +475,8 @@
           "texto": "Echa el calabacín, que quede al dente. Termina con sal, perejil y limón.",
           "temporizador_min": 3
         }
-      ]
+      ],
+      "corto": "Gambas"
     },
     "lentejas": {
       "titulo": "Lentejas en olla express",
@@ -446,32 +487,38 @@
         {
           "cantidad": 210,
           "unidad": "g",
-          "nombre": "lentejas pardinas"
+          "nombre": "lentejas pardinas",
+          "producto": "lentejas"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
-          "nombre": "zanahoria"
+          "nombre": "zanahoria",
+          "producto": "zanahoria"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
-          "nombre": "cebolla"
+          "nombre": "cebolla",
+          "producto": "cebolla"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
-          "nombre": "pimiento verde"
+          "nombre": "pimiento verde",
+          "producto": "pimiento-verde"
         },
         {
           "cantidad": 2,
           "unidad": "diente",
-          "nombre": "ajo"
+          "nombre": "ajo",
+          "producto": "ajo"
         },
         {
           "cantidad": 200,
           "unidad": "g",
-          "nombre": "tomate triturado"
+          "nombre": "tomate triturado",
+          "producto": "tomate-triturado"
         },
         {
           "cantidad": 1,
@@ -492,7 +539,8 @@
         {
           "cantidad": 650,
           "unidad": "ml",
-          "nombre": "agua o caldo sin gluten"
+          "nombre": "agua o caldo sin gluten",
+          "producto": "caldo"
         },
         {
           "cantidad": null,
@@ -518,7 +566,8 @@
           "texto": "Deja que baje la presión sola. Si siguen duras, 3–4 min más. Sal y vinagre al final."
         }
       ],
-      "notas": "Martes: tu comida. Jueves: tu táper y la comida de Ire."
+      "notas": "Martes: tu comida. Jueves: tu táper y la comida de Ire.",
+      "corto": "Lentejas"
     },
     "crema-puerro-calabacin": {
       "titulo": "Crema de puerro y calabacín",
@@ -530,22 +579,26 @@
         {
           "cantidad": 2,
           "unidad": "ud",
-          "nombre": "puerros"
+          "nombre": "puerros",
+          "producto": "puerro"
         },
         {
           "cantidad": 2,
           "unidad": "ud",
-          "nombre": "calabacines"
+          "nombre": "calabacines",
+          "producto": "calabacin"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
-          "nombre": "patata pequeña"
+          "nombre": "patata pequeña",
+          "producto": "patata"
         },
         {
           "cantidad": 350,
           "unidad": "ml",
-          "nombre": "agua o caldo"
+          "nombre": "agua o caldo",
+          "producto": "caldo"
         },
         {
           "cantidad": 1,
@@ -556,7 +609,8 @@
           "cantidad": 2,
           "unidad": "ud",
           "nombre": "quesitos light sin gluten",
-          "nota": "opcional"
+          "nota": "opcional",
+          "producto": "quesitos"
         },
         {
           "cantidad": null,
@@ -579,7 +633,8 @@
           "texto": "Deja que baje sola. Si hay mucho líquido, aparta un poco. Tritura con los quesitos y las especias."
         }
       ],
-      "notas": "Martes con 2 huevos duros picados. Jueves con 80 g de jamón crujiente."
+      "notas": "Martes con 2 huevos duros picados. Jueves con 80 g de jamón crujiente.",
+      "corto": "Crema"
     },
     "ensalada-pasta-atun": {
       "titulo": "Ensalada de pasta con atún",
@@ -590,34 +645,40 @@
         {
           "cantidad": 70,
           "unidad": "g",
-          "nombre": "pasta sin gluten"
+          "nombre": "pasta sin gluten",
+          "producto": "pasta"
         },
         {
           "cantidad": 1,
           "unidad": "lata",
-          "nombre": "atún al natural"
+          "nombre": "atún al natural",
+          "producto": "atun"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
-          "nombre": "huevo duro"
+          "nombre": "huevo duro",
+          "producto": "huevos"
         },
         {
           "cantidad": 6,
           "unidad": "ud",
-          "nombre": "cherrys"
+          "nombre": "cherrys",
+          "producto": "cherrys"
         },
         {
           "cantidad": 2,
           "unidad": "cda",
-          "nombre": "maíz"
+          "nombre": "maíz",
+          "producto": "maiz"
         },
         {
           "cantidad": null,
           "unidad": null,
           "nombre": "aceitunas",
           "nota": "unas pocas",
-          "escala": false
+          "escala": false,
+          "producto": "aceitunas"
         },
         {
           "cantidad": 1,
@@ -640,7 +701,8 @@
         {
           "texto": "Mézclala con el resto en el táper. El aliño, justo antes de comer."
         }
-      ]
+      ],
+      "corto": "Ensalada de pasta"
     },
     "pavo-pimientos": {
       "titulo": "Pavo a la plancha con pimientos asados",
@@ -651,22 +713,26 @@
         {
           "cantidad": 300,
           "unidad": "g",
-          "nombre": "filetes de pechuga de pavo"
+          "nombre": "filetes de pechuga de pavo",
+          "producto": "pavo"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
-          "nombre": "pimiento rojo"
+          "nombre": "pimiento rojo",
+          "producto": "pimiento-rojo"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
-          "nombre": "pimiento verde"
+          "nombre": "pimiento verde",
+          "producto": "pimiento-verde"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
-          "nombre": "cebolla"
+          "nombre": "cebolla",
+          "producto": "cebolla"
         },
         {
           "cantidad": 1,
@@ -684,7 +750,8 @@
           "cantidad": 0.5,
           "unidad": "ud",
           "nombre": "limón",
-          "nota": "el zumo"
+          "nota": "el zumo",
+          "producto": "limon"
         }
       ],
       "pasos": [
@@ -698,7 +765,8 @@
         {
           "texto": "Sirve con los pimientos y unas gotas de limón."
         }
-      ]
+      ],
+      "corto": "Pavo"
     },
     "fajitas-pollo": {
       "titulo": "Fajitas de pollo en tortilla de maíz",
@@ -709,17 +777,20 @@
         {
           "cantidad": 300,
           "unidad": "g",
-          "nombre": "pechuga de pollo en tiras"
+          "nombre": "pechuga de pollo en tiras",
+          "producto": "pollo-tiras"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
-          "nombre": "pimiento rojo"
+          "nombre": "pimiento rojo",
+          "producto": "pimiento-rojo"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
-          "nombre": "cebolla"
+          "nombre": "cebolla",
+          "producto": "cebolla"
         },
         {
           "cantidad": 1,
@@ -737,26 +808,33 @@
           "cantidad": 0.5,
           "unidad": "ud",
           "nombre": "lima",
-          "nota": "el zumo"
+          "nota": "el zumo",
+          "producto": "lima"
         },
         {
           "cantidad": 4,
           "unidad": "ud",
           "nombre": "tortillas de maíz sin gluten",
-          "nota": "2 por persona"
+          "nota": "2 por persona",
+          "producto": "tortillas"
         },
         {
           "cantidad": null,
           "unidad": null,
           "nombre": "lechuga en tiras y cherrys picados",
           "nota": "al gusto",
-          "escala": false
+          "escala": false,
+          "producto": [
+            "lechuga",
+            "cherrys"
+          ]
         },
         {
           "cantidad": 100,
           "unidad": "g",
           "nombre": "yogur griego ligero",
-          "nota": "para la salsa, con lima y sal"
+          "nota": "para la salsa, con lima y sal",
+          "producto": "yogur"
         }
       ],
       "pasos": [
@@ -777,7 +855,8 @@
         {
           "texto": "Rellena con el pollo, la lechuga, los cherrys y la salsa de yogur."
         }
-      ]
+      ],
+      "corto": "Fajitas"
     },
     "revuelto-calabacin": {
       "titulo": "Revuelto de calabacín y cherrys",
@@ -789,18 +868,21 @@
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "calabacín",
-          "nota": "en dados pequeños"
+          "nota": "en dados pequeños",
+          "producto": "calabacin"
         },
         {
           "cantidad": 4,
           "unidad": "ud",
           "nombre": "huevos",
-          "nota": "2 por persona"
+          "nota": "2 por persona",
+          "producto": "huevos"
         },
         {
           "cantidad": 8,
           "unidad": "ud",
-          "nombre": "cherrys"
+          "nombre": "cherrys",
+          "producto": "cherrys"
         },
         {
           "cantidad": 1,
@@ -826,7 +908,8 @@
         {
           "texto": "Baja el fuego, echa los huevos batidos y remueve hasta que cuajen. Pimienta y orégano."
         }
-      ]
+      ],
+      "corto": "Revuelto"
     }
   },
   "compra": [
@@ -895,6 +978,223 @@
         "Orégano, ajo en polvo, romero",
         "Laurel y nuez moscada"
       ]
+    }
+  ],
+  "productos": {
+    "pollo-dados": {
+      "seccion": "Carnicería",
+      "unidad": "g",
+      "nombre": "pollo en dados (pechuga o contramuslo)"
+    },
+    "pollo-tiras": {
+      "seccion": "Carnicería",
+      "unidad": "g",
+      "nombre": "pechuga de pollo en tiras",
+      "nota": "Congélala al llegar"
+    },
+    "pavo": {
+      "seccion": "Carnicería",
+      "unidad": "g",
+      "nombre": "filetes de pechuga de pavo",
+      "nota": "Congélalos al llegar"
+    },
+    "gambas": {
+      "seccion": "Mercadona · Proteína y lácteos",
+      "unidad": "g",
+      "nombre": "gambas peladas congeladas"
+    },
+    "jamon": {
+      "seccion": "Mercadona · Proteína y lácteos",
+      "unidad": "g",
+      "nombre": "taquitos de jamón serrano (sin gluten)"
+    },
+    "atun": {
+      "seccion": "Mercadona · Proteína y lácteos",
+      "unidad": "ud",
+      "nombre": "lata de atún al natural",
+      "plural": "latas de atún al natural"
+    },
+    "huevos": {
+      "seccion": "Mercadona · Proteína y lácteos",
+      "unidad": "ud",
+      "nombre": "huevo",
+      "plural": "huevos"
+    },
+    "yogur": {
+      "seccion": "Mercadona · Proteína y lácteos",
+      "unidad": "g",
+      "nombre": "yogur griego ligero"
+    },
+    "quesitos": {
+      "seccion": "Mercadona · Proteína y lácteos",
+      "texto": "Quesitos light sin gluten"
+    },
+    "calabacin": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "ud",
+      "nombre": "calabacín",
+      "plural": "calabacines"
+    },
+    "puerro": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "ud",
+      "nombre": "puerro",
+      "plural": "puerros"
+    },
+    "patata": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "ud",
+      "nombre": "patata pequeña",
+      "plural": "patatas pequeñas"
+    },
+    "pimiento-rojo": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "ud",
+      "nombre": "pimiento rojo",
+      "plural": "pimientos rojos"
+    },
+    "pimiento-verde": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "ud",
+      "nombre": "pimiento verde",
+      "plural": "pimientos verdes"
+    },
+    "cebolla": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "ud",
+      "nombre": "cebolla",
+      "plural": "cebollas"
+    },
+    "zanahoria": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "ud",
+      "nombre": "zanahoria",
+      "plural": "zanahorias"
+    },
+    "brocoli": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "ud",
+      "nombre": "brócoli pequeño",
+      "plural": "brócolis pequeños"
+    },
+    "judias": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "g",
+      "nombre": "judías verdes"
+    },
+    "tomate": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "ud",
+      "nombre": "tomate",
+      "plural": "tomates"
+    },
+    "cherrys": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "texto": "1 bandeja de cherrys"
+    },
+    "lechuga": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "texto": "1 cogollo o lechuga"
+    },
+    "ajo": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "texto": "1 cabeza de ajo"
+    },
+    "perejil": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "texto": "Perejil"
+    },
+    "guindilla": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "texto": "Guindilla (opcional)"
+    },
+    "limon": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "ud",
+      "nombre": "limón",
+      "plural": "limones"
+    },
+    "lima": {
+      "seccion": "Mercadona · Verdura y fruta",
+      "unidad": "ud",
+      "nombre": "lima",
+      "plural": "limas"
+    },
+    "arroz": {
+      "seccion": "Mercadona · Despensa",
+      "unidad": "g",
+      "nombre": "arroz redondo"
+    },
+    "lentejas": {
+      "seccion": "Mercadona · Despensa",
+      "unidad": "g",
+      "nombre": "lentejas pardinas"
+    },
+    "pasta": {
+      "seccion": "Mercadona · Despensa",
+      "unidad": "g",
+      "nombre": "pasta sin gluten"
+    },
+    "tomate-triturado": {
+      "seccion": "Mercadona · Despensa",
+      "unidad": "g",
+      "nombre": "tomate triturado"
+    },
+    "maiz": {
+      "seccion": "Mercadona · Despensa",
+      "texto": "1 lata pequeña de maíz"
+    },
+    "aceitunas": {
+      "seccion": "Mercadona · Despensa",
+      "texto": "Aceitunas"
+    },
+    "tortillas": {
+      "seccion": "Mercadona · Despensa",
+      "unidad": "ud",
+      "nombre": "tortilla de maíz sin gluten",
+      "plural": "tortillas de maíz sin gluten"
+    },
+    "caldo": {
+      "seccion": "Mercadona · Despensa",
+      "unidad": "ml",
+      "nombre": "caldo de verduras sin gluten (o agua)"
+    },
+    "tamari": {
+      "seccion": "Mercadona · Despensa",
+      "texto": "Tamari sin gluten"
+    }
+  },
+  "compra_fija": [
+    {
+      "producto": "huevos",
+      "cantidad": 11,
+      "unidad": "ud",
+      "nombre": "huevos",
+      "uso": "desayunos",
+      "escala": false
+    },
+    {
+      "texto": "Fruta: mandarinas, kiwis, manzanas",
+      "seccion": "Mercadona · Verdura y fruta"
+    },
+    {
+      "texto": "Desayunos: pan sin gluten, tortitas, queso fresco batido, pavo en lonchas",
+      "seccion": "Mercadona · Despensa"
+    },
+    {
+      "texto": "Aceite de oliva y vinagre"
+    },
+    {
+      "texto": "Sal y pimienta"
+    },
+    {
+      "texto": "Pimentón dulce, cúrcuma y comino"
+    },
+    {
+      "texto": "Orégano, ajo en polvo, romero"
+    },
+    {
+      "texto": "Laurel y nuez moscada"
     }
   ]
 }

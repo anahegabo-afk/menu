@@ -44,6 +44,8 @@ function validar(m){
     else{if(!Array.isArray(r.ingredientes))e.push(`Receta "${id}": faltan "ingredientes".`);
          if(!Array.isArray(r.pasos))e.push(`Receta "${id}": faltan "pasos".`)}});
   if(m.compra!=null&&!Array.isArray(m.compra))e.push('"compra" debe ser una lista de secciones.');
+  if(m.productos!=null&&(typeof m.productos!=='object'||Array.isArray(m.productos)))e.push('"productos" debe ser un objeto.');
+  if(m.compra_fija!=null&&!Array.isArray(m.compra_fija))e.push('"compra_fija" debe ser una lista.');
   return e.slice(0,10);
 }
 function normalize(m){
@@ -129,6 +131,61 @@ function ingTxt(ing,f){
   if(!ing.unidad||ing.unidad==='ud')return `<b>${numTxt(q)}</b> ${nm}`;
   const us=Array.isArray(u)?u[q>1?1:0]:(u||esc(ing.unidad));
   return `<b>${numTxt(q)} ${us}</b> de ${nm}`;
+}
+
+/* ---------- compra automática ----------
+   Si el menú trae "productos", la lista se calcula sumando los ingredientes de
+   cada receta por sus raciones reales (cambian con los chips de quién come).
+   Ingrediente: "producto": "<id>" (o lista de ids). Plato: "desde_casa": true
+   (sus ingredientes van a «Comprueba que tienes en casa») y "extras": [ingrediente]
+   para lo que se añade solo a ese plato, escalado por personas.
+   "compra_fija": [{producto, cantidad, uso} | {texto, seccion}] para lo que no sale de recetas. */
+const CASA='Comprueba que tienes en casa';
+const SECS=['Carnicería','Mercadona · Proteína y lácteos','Mercadona · Verdura y fruta','Mercadona · Despensa'];
+const autoCompra=()=>!!(menu.productos&&typeof menu.productos==='object'&&Object.keys(menu.productos).length);
+const esCasa=rid=>{const pl=platosDe(rid);return pl.length>0&&pl.every(([d,k])=>d[k].desde_casa)};
+const corto=rid=>menu.recetas[rid]?.corto||menu.recetas[rid]?.titulo||'';
+function qtyOf(ing,f){
+  if(ing.cantidad==null||ing.cantidad===''||!isFinite(+ing.cantidad))return null;
+  const q=+ing.cantidad;if(ing.escala===false||f===1)return q;
+  return rnd(q*f,ing.unidad,ing.nombre||'');
+}
+function prodTxt(pr,o){
+  if(pr.texto)return pr.texto;
+  const nm=pr.nombre||'',u=pr.unidad||'ud',q=o.q;
+  if(!(q>0))return nm.charAt(0).toUpperCase()+nm.slice(1);
+  if(u==='g')return q>=1000?`${fmt1(q/1000)} kg de ${nm}`:`${Math.round(q)} g de ${nm}`;
+  if(u==='ml')return q>=1000?`${fmt1(q/1000)} l de ${nm}`:`${Math.round(q)} ml de ${nm}`;
+  const n=Math.ceil(q-1e-9);return `${n} ${n===1?nm:(pr.plural||nm)}`;
+}
+function compraCalc(){
+  const acc={};
+  const add=(ing,f,casa,uso)=>{
+    if(!ing||ing.producto==null||!(f>0))return;
+    const ids=(Array.isArray(ing.producto)?ing.producto:[ing.producto]).filter(id=>menu.productos[id]);
+    const q=ids.length===1?qtyOf(ing,f):null;
+    ids.forEach(id=>{const key=(casa?'h:':'p:')+id;const o=acc[key]||(acc[key]={id,casa,q:0,usos:[]});
+      if(q!=null)o.q+=q;if(uso&&!o.usos.includes(uso))o.usos.push(uso)})};
+  Object.keys(menu.recetas).forEach(rid=>{
+    if(!platosDe(rid).length)return;const raw=rawRaciones(rid);if(raw<=0)return;
+    const f=raw/(Number(menu.recetas[rid].raciones)||1),casa=esCasa(rid);
+    menu.recetas[rid].ingredientes.forEach(g=>add(g,f,casa,corto(rid)))});
+  menu.dias.forEach(d=>MEALS.forEach(([k])=>{const p=d[k];if(!p||!Array.isArray(p.extras))return;
+    const base=p.para.length,cur=paraOf(d,k).length;if(!cur)return;
+    p.extras.forEach(g=>add(g,base?cur/base:cur,!!p.desde_casa,p.receta?corto(p.receta):p.titulo))}));
+  const fijos=[];
+  (menu.compra_fija||[]).forEach((x,i)=>{if(!x)return;
+    if(x.producto!=null)add(x,1,false,x.uso||'');else if(x.texto)fijos.push({sec:x.seccion||CASA,key:'f:'+i,label:x.texto,sub:x.nota||''})});
+  const out={};const push=(sec,it)=>(out[sec]||(out[sec]=[])).push(it);
+  Object.keys(menu.productos).forEach(id=>['p:','h:'].forEach(pre=>{const o=acc[pre+id];if(!o)return;const pr=menu.productos[id];
+    push(o.casa?CASA:(pr.seccion||'Otros'),{key:pre+id,label:prodTxt(pr,o),sub:[o.casa?'':pr.nota,o.usos.join(' · ')].filter(Boolean).join(' — ')})}));
+  fijos.forEach(x=>push(x.sec,x));
+  const order=[...SECS,...Object.keys(out).filter(s=>!SECS.includes(s)&&s!==CASA),CASA];
+  return order.filter(s=>out[s]&&out[s].length).map(s=>({seccion:s,items:out[s]}));
+}
+function compraSecs(){
+  if(autoCompra())return compraCalc();
+  return menu.compra.map((s,a)=>({seccion:s.seccion,items:(s.items||[]).map((t,b)=>({key:a+'|'+b,label:String(t),sub:''}))}));
 }
 
 /* ---------- ui helpers ---------- */
@@ -239,15 +296,17 @@ function vReceta(){
   <div class="cookbar"><button class="btn pri" data-act="cook">Modo cocina</button></div>`;
 }
 function vCompra(){
-  const all=menu.compra.flatMap((s,a)=>(s.items||[]).map((t,b)=>a+'|'+b));
+  const secs=compraSecs(),auto=autoCompra();
+  const all=secs.flatMap(s=>s.items.map(it=>it.key));
   const done=all.filter(k=>S.compra[k]).length;
   return `<p class="sub">${esc(menu.semana.titulo||'')}</p><h1>Compra</h1>
+  ${auto?'<p class="tnote" style="margin-top:4px">Se recalcula sola según quién come cada plato.</p>':''}
   <div class="prog"><i style="width:${all.length?done/all.length*100:0}%"></i></div>
   <div class="row"><b style="margin-right:auto">${done} de ${all.length}</b>
    <button class="btn sm" data-act="hidecompra" aria-pressed="${S.hideCompra}">${S.hideCompra?'Ver todo':'Ocultar marcado'}</button>
    <button class="btn sm" data-act="resetcompra">Reiniciar</button></div>
-  <div class="${S.hideCompra?'hidechk':''}">${menu.compra.map((s,a)=>{const it=s.items||[];const n=it.filter((t,b)=>S.compra[a+'|'+b]).length;
-    return `<section class="box${n===it.length&&it.length?' all':''}"><h2>${esc(s.seccion)}<small>${n}/${it.length}</small></h2><ul class="ck">${it.map((t,b)=>ck('compra',a+'|'+b,!!S.compra[a+'|'+b],esc(t))).join('')}</ul></section>`}).join('')}</div>
+  <div class="${S.hideCompra?'hidechk':''}">${secs.map(s=>{const it=s.items;const n=it.filter(x=>S.compra[x.key]).length;
+    return `<section class="box${n===it.length&&it.length?' all':''}"><h2>${esc(s.seccion)}<small>${n}/${it.length}</small></h2><ul class="ck">${it.map(x=>ck('compra',x.key,!!S.compra[x.key],esc(x.label),x.sub)).join('')}</ul></section>`}).join('')}</div>
   ${S.hideCompra&&done===all.length&&all.length?'<p class="ok" style="text-align:center;font-size:20px;margin-top:30px">¡Todo comprado!</p>':''}`;
 }
 function vAjustes(){
@@ -434,7 +493,8 @@ document.addEventListener('click',e=>{
   else if(a==='para'){const fk=fromKey(b.dataset.k);if(!fk)return;const[d,k]=fk;const id=b.dataset.p;
     const cur=[...paraOf(d,k)];const i=cur.indexOf(id);i>=0?cur.splice(i,1):cur.push(id);
     const orig=d[k].para;if(cur.length===orig.length&&cur.every(x=>orig.includes(x)))delete S.para[pkey(d,k)];else S.para[pkey(d,k)]=cur;
-    save();render();const r=d[k].receta;if(r&&menu.recetas[r])toast(`${menu.recetas[r].titulo}: ${racionesDe(r)} raciones`)}
+    save();render();const r=d[k].receta;const cp=autoCompra()?' · compra actualizada':'';
+    if(r&&menu.recetas[r])toast(rawRaciones(r)<=0?`${menu.recetas[r].titulo}: nadie come${cp}`:`${menu.recetas[r].titulo}: ${racionesDe(r)} raciones${cp}`)}
   else if(a==='srv'){const d=+b.dataset.d;if(d<0&&rawRaciones(rid)<=1)return;S.extra[rid]=(S.extra[rid]||0)+d;save();render()}
   else if(a==='clearing'){Object.keys(S.ing).forEach(k=>{if(k.startsWith(rid+'|'))delete S.ing[k]});save();render()}
   else if(a==='timer')startTimer(+b.dataset.min,b.dataset.l);
