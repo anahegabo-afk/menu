@@ -44,14 +44,14 @@
       "fecha": "2026-12-06",
       "nombre": "Domingo",
       "comida": {
-        "receta": "arroz-pollo-verduras",
-        "titulo": "Arroz con pollo y verduras",
+        "receta": "pollo-teriyaki",
+        "titulo": "Pollo teriyaki con arroz y judías",
         "para": [
           "ana",
           "pareja"
         ],
         "etiquetas": [],
-        "nota": "Guarda 1 ración en táper para el lunes"
+        "nota": "Aparta 130 g de pollo crudo y un tercio del arroz para el lunes"
       },
       "cena": {
         "receta": "revuelto-calabacin",
@@ -68,15 +68,12 @@
       "fecha": "2026-12-07",
       "nombre": "Lunes",
       "comida": {
-        "receta": "arroz-pollo-verduras",
-        "titulo": "Arroz con pollo del domingo",
+        "receta": "bowl-kebab",
+        "titulo": "Bowl de pollo estilo kebab",
         "para": [
           "ana"
         ],
-        "etiquetas": [
-          "sobras"
-        ],
-        "nota": "Caliéntalo con un chorrito de agua"
+        "etiquetas": []
       },
       "cena": {
         "receta": "gambas-calabacin",
@@ -300,104 +297,6 @@
         }
       ],
       "corto": "Salteado"
-    },
-    "arroz-pollo-verduras": {
-      "titulo": "Arroz con pollo y verduras",
-      "raciones": 3,
-      "tiempo_min": 40,
-      "kcal_racion": 440,
-      "ingredientes": [
-        {
-          "cantidad": 180,
-          "unidad": "g",
-          "nombre": "arroz redondo",
-          "producto": "arroz"
-        },
-        {
-          "cantidad": 400,
-          "unidad": "g",
-          "nombre": "pollo en dados",
-          "producto": "pollo-dados"
-        },
-        {
-          "cantidad": 1,
-          "unidad": "ud",
-          "nombre": "pimiento rojo",
-          "producto": "pimiento-rojo"
-        },
-        {
-          "cantidad": 150,
-          "unidad": "g",
-          "nombre": "judías verdes",
-          "producto": "judias"
-        },
-        {
-          "cantidad": 1,
-          "unidad": "ud",
-          "nombre": "tomate",
-          "nota": "rallado",
-          "producto": "tomate"
-        },
-        {
-          "cantidad": 2,
-          "unidad": "diente",
-          "nombre": "ajo",
-          "producto": "ajo"
-        },
-        {
-          "cantidad": 1,
-          "unidad": "cdta",
-          "nombre": "pimentón dulce"
-        },
-        {
-          "cantidad": 0.5,
-          "unidad": "cdta",
-          "nombre": "cúrcuma"
-        },
-        {
-          "cantidad": null,
-          "unidad": null,
-          "nombre": "romero y sal",
-          "nota": "al gusto",
-          "escala": false
-        },
-        {
-          "cantidad": 550,
-          "unidad": "ml",
-          "nombre": "caldo sin gluten o agua",
-          "producto": "caldo"
-        },
-        {
-          "cantidad": 1,
-          "unidad": "cda",
-          "nombre": "aceite de oliva"
-        }
-      ],
-      "pasos": [
-        {
-          "texto": "Dora el pollo con sal en una sartén grande con el aceite y apártalo."
-        },
-        {
-          "texto": "Sofríe el pimiento y las judías troceadas.",
-          "temporizador_min": 5
-        },
-        {
-          "texto": "Añade el ajo y el tomate rallado.",
-          "temporizador_min": 3
-        },
-        {
-          "texto": "Apaga, añade el pimentón y la cúrcuma, y remueve."
-        },
-        {
-          "texto": "Echa el arroz, el pollo, el romero y el caldo caliente. Cuece a fuego medio sin remover.",
-          "temporizador_min": 18
-        },
-        {
-          "texto": "Reposa tapado con un paño y separa 1 ración en táper para el lunes.",
-          "temporizador_min": 5
-        }
-      ],
-      "corto": "Arroz con pollo"
     },
     "gambas-calabacin": {
       "titulo": "Gambas al ajillo con espaguetis de calabacín",
@@ -910,13 +809,205 @@
         }
       ],
       "corto": "Revuelto"
+    },
+    "pollo-teriyaki": {
+      "titulo": "Pollo teriyaki con arroz y judías verdes",
+      "raciones": 2,
+      "tiempo_min": 30,
+      "kcal_racion": 470,
+      "ingredientes": [
+        {
+          "cantidad": 270,
+          "unidad": "g",
+          "nombre": "pollo en dados",
+          "producto": "pollo-dados"
+        },
+        {
+          "cantidad": 180,
+          "unidad": "g",
+          "nombre": "arroz",
+          "nota": "cuece todo: 60 g son para el bowl del lunes",
+          "escala": false,
+          "producto": "arroz"
+        },
+        {
+          "cantidad": 150,
+          "unidad": "g",
+          "nombre": "judías verdes",
+          "producto": "judias"
+        },
+        {
+          "cantidad": 3,
+          "unidad": "cda",
+          "nombre": "tamari",
+          "producto": "tamari"
+        },
+        {
+          "cantidad": 1,
+          "unidad": "cda",
+          "nombre": "miel",
+          "producto": "miel"
+        },
+        {
+          "cantidad": 1,
+          "unidad": "diente",
+          "nombre": "ajo",
+          "nota": "rallado",
+          "producto": "ajo"
+        },
+        {
+          "cantidad": 0.5,
+          "unidad": "cdta",
+          "nombre": "jengibre en polvo",
+          "producto": "jengibre"
+        },
+        {
+          "cantidad": 1,
+          "unidad": "cdta",
+          "nombre": "maicena",
+          "nota": "disuelta en 3 cda de agua",
+          "producto": "maicena"
+        },
+        {
+          "nombre": "lima o vinagre",
+          "nota": "unas gotas",
+          "escala": false,
+          "producto": "lima"
+        },
+        {
+          "cantidad": 1,
+          "unidad": "cdta",
+          "nombre": "aceite de oliva"
+        },
+        {
+          "nombre": "sésamo",
+          "nota": "opcional",
+          "escala": false,
+          "producto": "sesamo"
+        }
+      ],
+      "pasos": [
+        {
+          "texto": "Cuece todo el arroz. Escurre y guarda un tercio en táper para el lunes.",
+          "temporizador_min": 18
+        },
+        {
+          "texto": "Cuece las judías troceadas, escúrrelas y saltéalas 2 min con ajo.",
+          "temporizador_min": 8
+        },
+        {
+          "texto": "Mezcla la salsa: tamari, miel, ajo, jengibre, maicena con agua y lima."
+        },
+        {
+          "texto": "Dora el pollo con el aceite a fuego fuerte hasta que esté hecho.",
+          "temporizador_min": 6
+        },
+        {
+          "texto": "Echa la salsa y remueve hasta que espese y el pollo brille.",
+          "temporizador_min": 2
+        },
+        {
+          "texto": "Sirve sobre el arroz con las judías y el sésamo."
+        }
+      ],
+      "corto": "Teriyaki"
+    },
+    "bowl-kebab": {
+      "titulo": "Bowl de pollo estilo kebab",
+      "raciones": 1,
+      "tiempo_min": 15,
+      "kcal_racion": 450,
+      "ingredientes": [
+        {
+          "cantidad": 130,
+          "unidad": "g",
+          "nombre": "pollo en dados",
+          "nota": "apartado el domingo",
+          "producto": "pollo-dados"
+        },
+        {
+          "cantidad": 150,
+          "unidad": "g",
+          "nombre": "arroz cocido",
+          "nota": "del domingo"
+        },
+        {
+          "cantidad": 0.5,
+          "unidad": "ud",
+          "nombre": "pimiento rojo",
+          "nota": "en tiras",
+          "producto": "pimiento-rojo"
+        },
+        {
+          "cantidad": 6,
+          "unidad": "ud",
+          "nombre": "cherrys",
+          "producto": "cherrys"
+        },
+        {
+          "cantidad": 1,
+          "unidad": "cdta",
+          "nombre": "pimentón"
+        },
+        {
+          "nombre": "comino (pizca), ajo en polvo, orégano, sal y limón",
+          "nota": "al gusto",
+          "escala": false
+        },
+        {
+          "cantidad": 2,
+          "unidad": "cda",
+          "nombre": "yogur griego ligero",
+          "nota": "salsa",
+          "producto": "yogur",
+          "factor_compra": 15
+        },
+        {
+          "cantidad": 0.5,
+          "unidad": "diente",
+          "nombre": "ajo",
+          "nota": "rallado, para la salsa",
+          "producto": "ajo"
+        },
+        {
+          "nombre": "perejil y limón",
+          "nota": "para la salsa",
+          "escala": false,
+          "producto": [
+            "perejil",
+            "limon"
+          ]
+        },
+        {
+          "cantidad": 1,
+          "unidad": "cdta",
+          "nombre": "aceite de oliva"
+        }
+      ],
+      "pasos": [
+        {
+          "texto": "Saltea el pimiento y apártalo.",
+          "temporizador_min": 4
+        },
+        {
+          "texto": "Haz el pollo con sus especias a fuego fuerte.",
+          "temporizador_min": 6
+        },
+        {
+          "texto": "Mezcla la salsa de yogur, ajo, limón, sal y perejil."
+        },
+        {
+          "texto": "Calienta el arroz, monta el bowl con el pollo, el pimiento y los cherrys, y echa la salsa."
+        }
+      ],
+      "corto": "Bowl kebab"
     }
   },
   "compra": [
     {
       "seccion": "Carnicería",
       "items": [
-        "400 g de pollo en dados (arroz del domingo)",
+        "400 g de pollo en dados (teriyaki del domingo y bowl del lunes)",
         "300 g de pechuga de pollo en tiras (congelar)",
         "300 g de filetes de pechuga de pavo (congelar)"
       ]
@@ -925,10 +1016,10 @@
       "seccion": "Mercadona · Proteína y lácteos",
       "items": [
         "250 g de gambas peladas congeladas",
-        "80 g de taquitos de jamón serrano (sin gluten)",
+        "80 g de taquitos de jamón serrano",
         "1 lata de atún al natural",
-        "18 huevos (cubre también los desayunos)",
-        "Yogur griego ligero (100 g)",
+        "18 huevos",
+        "Yogur griego ligero",
         "Quesitos light sin gluten"
       ]
     },
@@ -948,7 +1039,6 @@
         "1 cogollo o lechuga",
         "1 cabeza de ajo",
         "Perejil",
-        "Guindilla (opcional)",
         "1 limón y 1 lima",
         "Fruta: mandarinas, kiwis, manzanas"
       ]
@@ -956,27 +1046,15 @@
     {
       "seccion": "Mercadona · Despensa",
       "items": [
-        "Arroz redondo (180 g)",
+        "Arroz (180 g)",
         "Lentejas pardinas (210 g)",
         "Pasta sin gluten (70 g)",
         "200 g de tomate triturado",
         "1 lata pequeña de maíz",
         "Aceitunas",
-        "Tortillas de maíz sin gluten (4)",
-        "Caldo de verduras sin gluten (1–2 briks, o hazlo tú)",
+        "Tortillas de maíz sin gluten",
+        "Caldo de verduras sin gluten",
         "Desayunos: pan sin gluten, tortitas, queso fresco batido, pavo en lonchas"
-      ]
-    },
-    {
-      "seccion": "Comprueba que tienes en casa",
-      "items": [
-        "Cena del sábado: 1 brócoli pequeño, 2 zanahorias, 1 pimiento verde, ½ cebolla y 2 huevos",
-        "Tamari sin gluten",
-        "Aceite de oliva y vinagre",
-        "Sal y pimienta",
-        "Pimentón dulce, cúrcuma y comino",
-        "Orégano, ajo en polvo, romero",
-        "Laurel y nuez moscada"
       ]
     }
   ],
@@ -1160,8 +1238,24 @@
       "nombre": "caldo de verduras sin gluten (o agua)"
     },
     "tamari": {
-      "seccion": "Mercadona · Despensa",
+      "seccion": "Comprueba que tienes en casa",
       "texto": "Tamari sin gluten"
+    },
+    "miel": {
+      "seccion": "Comprueba que tienes en casa",
+      "texto": "Miel"
+    },
+    "jengibre": {
+      "seccion": "Comprueba que tienes en casa",
+      "texto": "Jengibre en polvo"
+    },
+    "maicena": {
+      "seccion": "Comprueba que tienes en casa",
+      "texto": "Maicena (sin gluten)"
+    },
+    "sesamo": {
+      "seccion": "Comprueba que tienes en casa",
+      "texto": "Sésamo (opcional)"
     }
   },
   "compra_fija": [

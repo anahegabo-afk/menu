@@ -147,8 +147,8 @@ const esCasa=rid=>{const pl=platosDe(rid);return pl.length>0&&pl.every(([d,k])=>
 const corto=rid=>menu.recetas[rid]?.corto||menu.recetas[rid]?.titulo||'';
 function qtyOf(ing,f){
   if(ing.cantidad==null||ing.cantidad===''||!isFinite(+ing.cantidad))return null;
-  const q=+ing.cantidad;if(ing.escala===false||f===1)return q;
-  return rnd(q*f,ing.unidad,ing.nombre||'');
+  const q=+ing.cantidad,k=Number(ing.factor_compra)||1;if(ing.escala===false||f===1)return q*k;
+  return rnd(q*f,ing.unidad,ing.nombre||'')*k;
 }
 function prodTxt(pr,o){
   if(pr.texto)return pr.texto;
@@ -164,7 +164,7 @@ function compraCalc(){
     if(!ing||ing.producto==null||!(f>0))return;
     const ids=(Array.isArray(ing.producto)?ing.producto:[ing.producto]).filter(id=>menu.productos[id]);
     const q=ids.length===1?qtyOf(ing,f):null;
-    ids.forEach(id=>{const key=(casa?'h:':'p:')+id;const o=acc[key]||(acc[key]={id,casa,q:0,usos:[]});
+    ids.forEach(id=>{const c=casa||menu.productos[id].seccion===CASA;const key=(c?'h:':'p:')+id;const o=acc[key]||(acc[key]={id,casa:c,q:0,usos:[]});
       if(q!=null)o.q+=q;if(uso&&!o.usos.includes(uso))o.usos.push(uso)})};
   Object.keys(menu.recetas).forEach(rid=>{
     if(!platosDe(rid).length)return;const raw=rawRaciones(rid);if(raw<=0)return;
