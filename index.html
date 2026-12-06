@@ -33,6 +33,7 @@ LAYOUT: one column up to 640px, bottom tab bar, timers docked above it. (Provisi
 --ta-bg:light-dark(#d9ebf3,#16303a);--ta:light-dark(#1b5570,#a3d8ee);
 --gf-bg:light-dark(#e1f0de,#1f3322);--gf:light-dark(#276a33,#9fe0a8);
 --li-bg:light-dark(#ebe5de,#2e2822);--li:light-dark(#584e45,#d3c8bb);
+--tr-bg:light-dark(#fdf1c7,#352c10);--tr:light-dark(#6e5200,#ffd978);
 --nav:light-dark(#fffdf9ee,#1d1915ee)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -148,6 +149,29 @@ details.notes ul{margin:0 0 14px;padding-left:20px}
 .tbtn svg{width:18px;height:18px}
 .cookbar{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;justify-content:center;padding:0 16px;pointer-events:none;z-index:6}
 .cookbar .btn{pointer-events:auto;box-shadow:0 10px 30px -10px #0006;min-height:56px;font-size:18px;padding:0 28px;border-radius:999px}
+/* detalle de cocina */
+.uts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ut{display:inline-flex;align-items:center;gap:6px;min-height:34px;font-size:15px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.ut svg{width:16px;height:16px;flex:none}
+button.ut.link{min-height:44px;color:var(--accent);border-color:currentColor;background:transparent}
+.corte{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 11px;margin:2px 0 0 4px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ta) 40%,transparent);background:var(--ta-bg);color:var(--ta);font-size:14px;font-weight:600;vertical-align:middle}
+.corte::after{content:"";position:absolute;inset:-6px -2px}
+.corte svg{width:14px;height:14px;flex:none}
+.pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
+.pmeta .tbtn,#cook .pmeta .tbtn{margin-top:0}
+.fx{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ta)}
+.fx svg{flex:none;width:22px;height:22px}
+.fx.fuego{color:var(--accent)}.fx.fuego svg{width:26px}
+.senal,.truco{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:14px;font-size:16px;line-height:1.4}
+.senal{background:var(--gf-bg)}.senal svg,.senal b{color:var(--gf)}
+.truco{background:var(--tr-bg)}.truco svg,.truco b{color:var(--tr)}
+.senal svg,.truco svg{width:20px;height:20px;flex:none;margin-top:2px}
+.senal b,.truco b{display:block;font-size:14px}
+#cook .body{overflow-y:auto;justify-content:safe center;padding:8px 0}#cook .pmeta{margin-top:20px}#cook .senal,#cook .truco{font-size:19px;margin-top:14px}
+.cutsvg{display:block;width:100%;max-height:190px;color:var(--ink);margin:12px 0;background:var(--bg);border-radius:16px}
+.sh{font-size:26px;margin:2px 0 4px}
+.h3{font-size:17px;margin:16px 0 8px}
+dialog{overflow:auto}
 /* compra */
 .prog{height:8px;border-radius:8px;background:var(--line);margin:14px 0 10px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--gf);border-radius:8px;transition:width .25s}

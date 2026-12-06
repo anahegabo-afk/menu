@@ -46,6 +46,7 @@ function validar(m){
   if(m.compra!=null&&!Array.isArray(m.compra))e.push('"compra" debe ser una lista de secciones.');
   if(m.productos!=null&&(typeof m.productos!=='object'||Array.isArray(m.productos)))e.push('"productos" debe ser un objeto.');
   if(m.compra_fija!=null&&!Array.isArray(m.compra_fija))e.push('"compra_fija" debe ser una lista.');
+  if(m.glosario!=null&&(typeof m.glosario!=='object'||Array.isArray(m.glosario)))e.push('"glosario" debe ser un objeto.');
   return e.slice(0,10);
 }
 function normalize(m){
@@ -61,7 +62,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let menu=LS.get('menu',null);
 if(!menu||validar(menu).length)menu=clone(window.MENU_DEFAULT);
 normalize(menu);
-const blank=()=>({compra:{},tareas:{},ing:{},para:{},extra:{},hideCompra:false});
+const blank=()=>({compra:{},tareas:{},ing:{},mise:{},para:{},extra:{},hideCompra:false});
 let S=Object.assign(blank(),LS.get('state',{}));
 let P=LS.get('perfiles',null)||[];
 let R=Object.assign({desayuno:20,comida:35,merienda:10,cena:30},LS.get('reparto',{}));
@@ -274,23 +275,81 @@ function vSemana(){
     ${MEALS.map(([k,l])=>line(d,k,l)).join('')}
     ${d.preparar.length?`<p class="prep">Preparar: ${esc(d.preparar.join(' · '))}</p>`:''}</li>`).join('')}</ol>`;
 }
+/* ---------- detalle de cocina ---------- */
+const FUEGO={bajo:[1,'Fuego bajo'],'medio-bajo':[1.5,'Fuego medio-bajo'],medio:[2,'Fuego medio'],'medio-alto':[3,'Fuego medio-alto'],alto:[4,'Fuego alto']};
+const BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8v.5h6V16c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z"/></svg>';
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const PAN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="13" r="7"/><path d="M16.5 10.5 22 7"/></svg>';
+const DEVICE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="4"/><circle cx="12" cy="13" r="4"/><path d="M8 7h.01M12 7h4"/></svg>';
+const KNIFE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21 15 9l3 3c-3 4-8 7-15 9z"/><path d="m15 9 4.5-4.5a2.1 2.1 0 0 1 3 3L18 12"/></svg>';
+function fuegoHtml(v){
+  const f=FUEGO[v];if(!f)return'';const[l,t]=f;
+  const bars=[0,1,2,3].map(i=>{const h=8+i*4,o=l>=i+1?1:l>i?.45:0;return `<rect x="${i*7}" y="${22-h}" width="5" height="${h}" rx="2" fill="currentColor" fill-opacity="${o||.18}"/>`}).join('');
+  return `<span class="fx fuego"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true">${bars}</svg>${t}</span>`;
+}
+function pasoExtras(p,label){
+  const m=[fuegoHtml(p.fuego),p.utensilio?`<span class="fx">${DEVICE}${esc(p.utensilio)}</span>`:''].filter(Boolean).join('');
+  return `${m||p.temporizador_min?`<div class="pmeta">${m}${p.temporizador_min?`<button class="tbtn" data-act="timer" data-min="${+p.temporizador_min}" data-l="${esc(label)}">${CLOCK} ${+p.temporizador_min} min</button>`:''}</div>`:''}
+  ${p.senal?`<p class="senal">${EYE}<span><b>Está listo cuando…</b> ${esc(p.senal)}</span></p>`:''}
+  ${p.truco?`<p class="truco">${BULB}<span><b>Truco</b> ${esc(p.truco)}</span></p>`:''}`;
+}
+const corteNombre=id=>menu.glosario?.[id]?.nombre||String(id).replace(/-/g,' ');
+const corteChip=id=>id?` <button type="button" class="corte" data-act="corte" data-c="${esc(id)}">${KNIFE}${esc(corteNombre(id).replace(/\s*\(.*\)$/,'').toLowerCase())}</button>`:'';
+/* dibujos de los cortes (viewBox 0 0 160 100) */
+const CUT_SVG={
+  juliana:()=>Array.from({length:9},(_,i)=>`<rect x="${22+i*13}" y="${18+(i%3)*3}" width="5" height="62" rx="2" transform="rotate(${-8+i*2} ${24+i*13} 50)"/>`).join(''),
+  tiras:()=>Array.from({length:5},(_,i)=>`<rect x="${26+i*24}" y="${16+(i%2)*4}" width="12" height="66" rx="3" transform="rotate(${-6+i*3} ${32+i*24} 50)"/>`).join(''),
+  brunoise:()=>Array.from({length:40},(_,i)=>`<rect x="${30+(i%10)*10+(i*7%3)}" y="${28+Math.floor(i/10)*11+(i*5%3)}" width="5" height="5" rx="1"/>`).join(''),
+  'dados-pequenos':()=>Array.from({length:18},(_,i)=>`<rect x="${30+(i%6)*17+(i*7%4)}" y="${24+Math.floor(i/6)*18+(i*3%4)}" width="10" height="10" rx="2"/>`).join(''),
+  dados:()=>Array.from({length:8},(_,i)=>`<rect x="${26+(i%4)*28+(i*5%5)}" y="${22+Math.floor(i/4)*30+(i*3%5)}" width="20" height="20" rx="3"/>`).join(''),
+  'rodajas-finas':()=>Array.from({length:6},(_,i)=>`<ellipse cx="${32+i*19}" cy="50" rx="6" ry="24"/>`).join(''),
+  laminas:()=>Array.from({length:6},(_,i)=>`<path d="M${30+i*20} 72c-9-14-9-30 0-44 9 14 9 30 0 44z" transform="rotate(${-12+i*5} ${30+i*20} 50)"/>`).join(''),
+  arbolitos:()=>[[42,0.9],[80,1.1],[120,0.95]].map(([x,s])=>`<g transform="translate(${x} 52) scale(${s})"><path d="M-5 30 -3 4h6l2 26z"/><path d="M-16 4a9 9 0 0 1 2-15 10 10 0 0 1 14-9 10 10 0 0 1 14 9 9 9 0 0 1 2 15z"/></g>`).join(''),
+  rallado:()=>Array.from({length:22},(_,i)=>`<path d="M${30+(i*37%100)} ${30+(i*23%40)}q4 -5 9 -1" fill="none"/>`).join(''),
+  espaguetis:()=>Array.from({length:5},(_,i)=>`<path d="M14 ${26+i*12}c20-14 30 14 50 0s30 14 50 0 20 10 32 4" fill="none"/>`).join(''),
+  trozos:()=>['M30 30l22-6 8 18-14 14-18-6z','M74 24l24 4 2 22-20 6-10-14z','M112 30l20-2 6 20-16 12-14-12z','M50 62l20 2 4 16-18 6-12-10z','M92 64l22-2 6 18-20 6z'].map(d=>`<path d="${d}"/>`).join(''),
+  picado:()=>Array.from({length:30},(_,i)=>`<path d="M0 0l${4+i%3} -1l-1 ${3+i%2}z" transform="translate(${Math.round(26+((i*.618034)%1)*106)} ${Math.round(22+(((i+1)*.4142136)%1)*56)}) rotate(${(i*67)%360})"/>`).join(''),
+};
+function corteSvg(id){
+  const f=CUT_SVG[id];
+  return `<svg class="cutsvg" viewBox="0 0 160 100" role="img" aria-label="Dibujo: ${esc(corteNombre(id))}"><g fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${f?f():''}</g>${f?'':`<g transform="translate(56 26) scale(2)" color="currentColor">${KNIFE.replace('<svg','<svg width="24" height="24"')}</g>`}</svg>`;
+}
+function sheet(html){
+  const d=$('#dlg');d.innerHTML=`${html}<div class="acts"><button class="btn pri" value="ok">Entendido</button></div>`;
+  d.querySelector('[value=ok]').onclick=()=>d.close();if(d.showModal)d.showModal();
+}
+function verCorte(id){
+  const g=menu.glosario?.[id];
+  sheet(`<p class="sub">Glosario de cortes</p><h2 class="sh">${esc(corteNombre(id))}</h2>${corteSvg(id)}<p style="font-size:18px">${esc(g?.descripcion||'Sin descripción en el glosario de este menú.')}</p>`);
+}
+function cocinaHtml(){
+  const c=menu.cocina||{};const eq=c.equipo||[],sin=c.sin||[],tr=c.trucos_generales||[];
+  if(!eq.length&&!sin.length&&!tr.length)return'<p class="muted">Este menú no trae información de tu cocina.</p>';
+  return `${eq.length?`<h3 class="h3">Tu equipo</h3><div class="uts">${eq.map(x=>`<span class="ut">${PAN}${esc(x)}</span>`).join('')}</div>`:''}
+  ${sin.length?`<p class="tnote">Sin ${sin.map(x=>esc(x).toLowerCase()).join(', ')}: las recetas no lo usan.</p>`:''}
+  ${tr.length?`<h3 class="h3">Trucos generales</h3>${tr.map(t=>`<p class="truco">${BULB}<span>${esc(t)}</span></p>`).join('')}`:''}`;
+}
+
 let rid=null;
 function vReceta(){
   const r=menu.recetas[rid];if(!r)return vHoy();
   const n=racionesDe(rid),f=n/(Number(r.raciones)||1);
   const pl=platosDe(rid);
   const tn=f>=1.4?'Con más cantidad, cuenta unos minutos más en los pasos de cocción.':f<=.7?'Con menos cantidad, vigila: puede estar antes de tiempo.':'';
-  const ings=r.ingredientes.map((g,i)=>ck('ing',rid+'|'+i,!!S.ing[rid+'|'+i],ingTxt(g,f),g.nota||'')).join('');
+  const ings=r.ingredientes.map((g,i)=>ck('ing',rid+'|'+i,!!S.ing[rid+'|'+i],ingTxt(g,f)+corteChip(g.corte),[g.preparacion,g.nota].filter(Boolean).join(' · '))).join('');
+  const ut=Array.isArray(r.utensilios)?r.utensilios:[],mise=Array.isArray(r.mise_en_place)?r.mise_en_place:[];
   return `<button class="back" data-act="back">‹ Volver</button>
   <h1 style="font-size:34px">${esc(r.titulo)}</h1>
   <div class="meta"><span class="tag">${esc(r.tiempo_min||'?')} min</span>${r.kcal_racion?`<span class="tag">≈ ${esc(r.kcal_racion)} kcal/ración</span>`:''}<span class="badge">Sin gluten</span></div>
   ${r.kcal_nota?`<p class="tnote">${esc(r.kcal_nota)}. Las kcal son aproximadas.</p>`:''}
+  ${ut.length||menu.cocina?`<div class="uts">${ut.map(x=>`<span class="ut">${PAN}${esc(x)}</span>`).join('')}${menu.cocina?`<button class="ut link" data-act="micocina">${BULB}Mi cocina</button>`:''}</div>`:''}
   <div class="srv"><div class="lab">Raciones<small>La receta base es para ${esc(r.raciones)}</small></div>
     <div class="stp"><button data-act="srv" data-d="-1" aria-label="Una ración menos"${rawRaciones(rid)<=1?' disabled':''}>−</button><output aria-live="polite">${n}</output><button data-act="srv" data-d="1" aria-label="Una ración más">+</button></div></div>
   ${tn?`<p class="tnote">${tn}</p>`:''}
   ${pl.length?`<section class="box"><h2>Para quién</h2><div class="who">${pl.map(([d,k])=>`<div class="w"><b>${esc(dayName(d))} · ${k==='comida'?'Comida':'Cena'}</b>${chips(d,k)}<p class="rep">${repTxt(reparto(d,k),r)}</p></div>`).join('')}</div></section>`:''}
   <section class="box"><h2>Ingredientes<small><button class="btn sm" data-act="clearing" style="min-height:36px">Desmarcar</button></small></h2><ul class="ck">${ings}</ul></section>
-  <section class="box"><h2>Pasos</h2><ol class="steps">${r.pasos.map((p,i)=>`<li><div>${esc(p.texto)}${p.temporizador_min?`<div><button class="tbtn" data-act="timer" data-min="${+p.temporizador_min}" data-l="${esc(r.titulo+' · paso '+(i+1))}">${CLOCK} ${+p.temporizador_min} min</button></div>`:''}</div></li>`).join('')}</ol></section>
+  ${mise.length?`<section class="box"><h2>Antes de empezar</h2><ul class="ck">${mise.map((t,i)=>ck('mise',rid+'|'+i,!!S.mise[rid+'|'+i],esc(t))).join('')}</ul></section>`:''}
+  <section class="box"><h2>Pasos</h2><ol class="steps">${r.pasos.map((p,i)=>`<li><div>${esc(p.texto)}${pasoExtras(p,r.titulo+' · paso '+(i+1))}</div></li>`).join('')}</ol></section>
   ${r.notas?`<section class="box"><h2>Notas</h2><p class="empty-note" style="color:inherit">${esc(r.notas)}</p></section>`:''}
   ${chefOk?`<p style="margin-top:16px"><button class="btn" data-act="askchef">Pregunta al Chef sobre esta receta</button></p>`:''}
   <div class="cookbar"><button class="btn pri" data-act="cook">Modo cocina</button></div>`;
@@ -320,6 +379,7 @@ function vAjustes(){
   <section class="box"><h2>Reparto por comidas<small>${sumR} %</small></h2><div class="pad"><div class="grid2">
    ${[['desayuno','Desayuno'],['comida','Comida'],['merienda','Merienda'],['cena','Cena']].map(([k,l])=>`<label class="field"><span>${l} (%)</span><input type="number" inputmode="numeric" min="0" max="60" step="5" data-rep="${k}" value="${esc(R[k])}"></label>`).join('')}
    </div><p class="disc">La ración de cada plato se reparte según el objetivo de cada persona para esa comida.</p></div></section>
+  ${menu.cocina?`<section class="box"><h2>Mi cocina</h2><div class="pad">${cocinaHtml()}</div></section>`:''}
   <section class="box"><h2>Cargar menú</h2><div class="pad">
    <p class="sub">Ahora: ${esc(menu.semana.titulo||'')} (${longDate(menu.semana.inicio)} – ${longDate(menu.semana.fin)})</p>
    <label class="field"><span>Pega el JSON del menú nuevo</span><textarea id="json" spellcheck="false" placeholder='{"semana": …}'></textarea></label>
@@ -424,7 +484,7 @@ function paintCook(){
   el.classList.add('on');
   el.innerHTML=`<div class="top"><button class="btn sm" data-act="cookclose">Salir</button><span class="wl">${esc(wlMsg)}</span></div>
    <div class="body"><p class="n">${esc(r.titulo)} · Paso ${cook.i+1} de ${n}</p><p class="st">${esc(p.texto)}</p>
-   ${p.temporizador_min?`<button class="tbtn" data-act="timer" data-min="${+p.temporizador_min}" data-l="${esc(r.titulo+' · paso '+(cook.i+1))}">${CLOCK} Temporizador ${+p.temporizador_min} min</button>`:''}</div>
+   ${pasoExtras(p,r.titulo+' · paso '+(cook.i+1))}</div>
    <div class="dots">${r.pasos.map((x,i)=>`<i class="${i===cook.i?'on':''}"></i>`).join('')}</div>
    <div class="nav2"><button class="btn" data-act="cookstep" data-d="-1"${cook.i===0?' disabled':''}>‹ Anterior</button>
    ${cook.i<n-1?'<button class="btn pri" data-act="cookstep" data-d="1">Siguiente ›</button>':'<button class="btn pri" data-act="cookclose">¡Terminado!</button>'}</div>`;
@@ -497,6 +557,8 @@ document.addEventListener('click',e=>{
     if(r&&menu.recetas[r])toast(rawRaciones(r)<=0?`${menu.recetas[r].titulo}: nadie come${cp}`:`${menu.recetas[r].titulo}: ${racionesDe(r)} raciones${cp}`)}
   else if(a==='srv'){const d=+b.dataset.d;if(d<0&&rawRaciones(rid)<=1)return;S.extra[rid]=(S.extra[rid]||0)+d;save();render()}
   else if(a==='clearing'){Object.keys(S.ing).forEach(k=>{if(k.startsWith(rid+'|'))delete S.ing[k]});save();render()}
+  else if(a==='corte'){e.preventDefault();verCorte(b.dataset.c)}
+  else if(a==='micocina')sheet(`<p class="sub">Ajustes</p><h2 class="sh">Mi cocina</h2>${cocinaHtml()}`);
   else if(a==='timer')startTimer(+b.dataset.min,b.dataset.l);
   else if(a==='tcancel'){T=T.filter(t=>String(t.id)!==b.dataset.id);save();dock()}
   else if(a==='cook'){cook={rid,i:0};audioOn();wlMsg='';paintCook();wake()}
@@ -518,7 +580,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const x=e.target;
   if(x.dataset.ck){const g=S[x.dataset.ck];x.checked?g[x.dataset.k]=1:delete g[x.dataset.k];save();
-    if(x.dataset.ck==='ing'){x.closest('li').classList.toggle('done',x.checked)}else render()}
+    if(x.dataset.ck==='ing'||x.dataset.ck==='mise'){x.closest('li').classList.toggle('done',x.checked)}else render()}
   else if(x.dataset.rep){R[x.dataset.rep]=Math.max(0,Math.min(60,+x.value||0));save();render()}
   else if(x.id==='file'&&x.files[0]){const fr=new FileReader();fr.onload=()=>{$('#json').value=fr.result;loadMenu(fr.result)};fr.readAsText(x.files[0])}
 });

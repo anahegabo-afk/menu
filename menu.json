@@ -223,39 +223,47 @@
       "tiempo_min": 20,
       "kcal_racion": 220,
       "kcal_nota": "Con 1 huevo por persona; con 2, unas 295",
+      "utensilios": [
+        "Sartén Mineral B grande",
+        "Tabla y cuchillo"
+      ],
       "ingredientes": [
         {
-          "cantidad": 1,
-          "unidad": "ud",
-          "nombre": "brócoli pequeño",
-          "nota": "en arbolitos",
+          "cantidad": 300,
+          "unidad": "g",
+          "nombre": "brócoli",
+          "corte": "arbolitos",
+          "preparacion": "El tallo, pelado y en rodajas finas, también vale",
           "producto": "brocoli"
         },
         {
           "cantidad": 2,
           "unidad": "ud",
           "nombre": "zanahorias",
-          "nota": "en rodajas finas",
+          "corte": "juliana",
+          "preparacion": "Peladas",
           "producto": "zanahoria"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "pimiento verde",
-          "nota": "en tiras",
+          "corte": "juliana",
+          "preparacion": "Sin semillas ni nervios blancos",
           "producto": "pimiento-verde"
         },
         {
           "cantidad": 0.5,
           "unidad": "ud",
           "nombre": "cebolla",
-          "nota": "en tiras",
+          "corte": "juliana",
           "producto": "cebolla"
         },
         {
           "cantidad": 1,
           "unidad": "diente",
           "nombre": "ajo",
+          "corte": "laminas",
           "producto": "ajo"
         },
         {
@@ -265,9 +273,10 @@
           "producto": "tamari"
         },
         {
-          "cantidad": 1,
+          "cantidad": 2,
           "unidad": "cdta",
-          "nombre": "aceite de oliva"
+          "nombre": "aceite de oliva",
+          "nota": "1 para las verduras y 1 para el huevo"
         },
         {
           "cantidad": 2,
@@ -280,20 +289,48 @@
           "cantidad": 6,
           "unidad": "ud",
           "nombre": "cherrys",
+          "preparacion": "Partidos por la mitad, con una pizca de sal",
           "producto": "cherrys"
         }
       ],
+      "mise_en_place": [
+        "Corta todas las verduras antes de encender el fuego: el salteado va rápido.",
+        "Deja separados en dos montones: zanahoria + brócoli (tardan más) y pimiento + cebolla + ajo.",
+        "Ten el tamari medido en un vasito."
+      ],
       "pasos": [
         {
-          "texto": "Saltea la zanahoria y el brócoli a fuego fuerte con el aceite. Si se secan, un chorrito de agua y tapa 2 min.",
-          "temporizador_min": 4
+          "texto": "Calienta la sartén vacía.",
+          "fuego": "medio",
+          "temporizador_min": 3,
+          "senal": "Unas gotas de agua ruedan como bolitas"
         },
         {
-          "texto": "Añade el pimiento, la cebolla y el ajo. Termina con el tamari.",
-          "temporizador_min": 4
+          "texto": "Añade 1 cucharadita de aceite y saltea la zanahoria y el brócoli sin parar de mover.",
+          "fuego": "alto",
+          "temporizador_min": 4,
+          "senal": "El brócoli verde intenso y con algún borde tostado; la zanahoria flexible pero crujiente"
         },
         {
-          "texto": "Haz los huevos a la plancha y ponlos encima. Acompaña con los cherrys."
+          "texto": "Añade el pimiento, la cebolla y el ajo y sigue salteando.",
+          "fuego": "alto",
+          "temporizador_min": 4,
+          "senal": "La cebolla transparente y el pimiento blando pero con mordida"
+        },
+        {
+          "texto": "Echa el tamari, remueve 20 segundos y aparta las verduras a un plato.",
+          "fuego": "alto",
+          "truco": "Si la sartén está recién curada, el tamari solo unos segundos"
+        },
+        {
+          "texto": "En la misma sartén, otra cucharadita de aceite y casca los huevos.",
+          "fuego": "medio",
+          "temporizador_min": 3,
+          "senal": "Clara blanca del todo y bordes que se despegan solos",
+          "truco": "No los muevas hasta que se suelten. Si se pegan, hazlos revueltos con las verduras"
+        },
+        {
+          "texto": "Sirve las verduras con el huevo encima y los cherrys al lado."
         }
       ],
       "corto": "Salteado"
@@ -303,38 +340,48 @@
       "raciones": 2,
       "tiempo_min": 20,
       "kcal_racion": 210,
+      "utensilios": [
+        "Sartén Mineral B grande",
+        "Pelador o espiralizador",
+        "Bol con agua fría"
+      ],
       "ingredientes": [
         {
           "cantidad": 2,
           "unidad": "ud",
           "nombre": "calabacines grandes",
+          "corte": "espaguetis",
+          "preparacion": "Con piel; descarta el centro con semillas si queda muy blando",
           "producto": "calabacin"
         },
         {
           "cantidad": 250,
           "unidad": "g",
           "nombre": "gambas peladas congeladas",
+          "preparacion": "Descongeladas en agua fría 10 min y muy secas",
           "producto": "gambas"
         },
         {
           "cantidad": 3,
           "unidad": "diente",
           "nombre": "ajo",
+          "corte": "laminas",
           "producto": "ajo"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "guindilla",
-          "nota": "opcional",
+          "corte": "rodajas-finas",
+          "nota": "Opcional",
           "escala": false,
           "producto": "guindilla"
         },
         {
           "cantidad": null,
           "unidad": null,
-          "nombre": "perejil",
-          "nota": "al gusto",
+          "nombre": "perejil fresco",
+          "corte": "picado",
           "escala": false,
           "producto": "perejil"
         },
@@ -342,7 +389,7 @@
           "cantidad": 0.5,
           "unidad": "ud",
           "nombre": "limón",
-          "nota": "el zumo",
+          "nota": "El zumo, al final y fuera del fuego",
           "producto": "limon"
         },
         {
@@ -354,25 +401,37 @@
           "cantidad": null,
           "unidad": null,
           "nombre": "sal",
-          "nota": "al gusto",
           "escala": false
         }
       ],
+      "mise_en_place": [
+        "Descongela las gambas y sécalas con papel: si van mojadas, se cuecen en vez de dorarse.",
+        "Haz los espaguetis de calabacín y sécalos un poco con papel.",
+        "Lamina el ajo y pica el perejil."
+      ],
       "pasos": [
         {
-          "texto": "Descongela las gambas en agua fría y sécalas bien.",
-          "temporizador_min": 10
+          "texto": "Calienta el aceite con el ajo y la guindilla desde frío.",
+          "fuego": "medio",
+          "temporizador_min": 2,
+          "senal": "El ajo empieza a bailar y a coger color dorado claro",
+          "truco": "Si se pone marrón, amarga: no te pases"
         },
         {
-          "texto": "Corta el calabacín en tiras finas y largas con un pelador."
+          "texto": "Sube el fuego y añade las gambas con sal.",
+          "fuego": "alto",
+          "temporizador_min": 2,
+          "senal": "Rosadas por fuera y opacas"
         },
         {
-          "texto": "Dora el ajo laminado y la guindilla en el aceite. Añade las gambas.",
-          "temporizador_min": 2
+          "texto": "Añade el calabacín y saltea.",
+          "fuego": "alto",
+          "temporizador_min": 2,
+          "senal": "Caliente y brillante pero al dente, sin soltar agua"
         },
         {
-          "texto": "Echa el calabacín, que quede al dente. Termina con sal, perejil y limón.",
-          "temporizador_min": 3
+          "texto": "Fuera del fuego, el zumo de limón y el perejil. Sirve enseguida.",
+          "truco": "El limón fuera del fuego y sirve en un plato: no lo dejes en la sartén recién curada"
         }
       ],
       "corto": "Gambas"
@@ -382,35 +441,45 @@
       "raciones": 3,
       "tiempo_min": 40,
       "kcal_racion": 335,
+      "utensilios": [
+        "Olla express",
+        "Tabla y cuchillo"
+      ],
       "ingredientes": [
         {
           "cantidad": 210,
           "unidad": "g",
           "nombre": "lentejas pardinas",
+          "preparacion": "Lavadas en un colador; sin remojo",
           "producto": "lentejas"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "zanahoria",
+          "corte": "dados-pequenos",
+          "preparacion": "Pelada",
           "producto": "zanahoria"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "cebolla",
+          "corte": "brunoise",
           "producto": "cebolla"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "pimiento verde",
+          "corte": "brunoise",
           "producto": "pimiento-verde"
         },
         {
           "cantidad": 2,
           "unidad": "diente",
           "nombre": "ajo",
+          "corte": "picado",
           "producto": "ajo"
         },
         {
@@ -445,27 +514,46 @@
           "cantidad": null,
           "unidad": null,
           "nombre": "vinagre",
-          "nota": "un chorrito",
+          "nota": "Un chorrito al final",
           "escala": false
         }
       ],
+      "mise_en_place": [
+        "Pica todas las verduras.",
+        "Lava las lentejas.",
+        "Ten el pimentón y el tomate a mano: el pimentón se quema en segundos."
+      ],
       "pasos": [
         {
-          "texto": "Sofríe la verdura picada con el aceite en la olla, sin tapar.",
-          "temporizador_min": 8
+          "texto": "Sofríe la verdura con el aceite en la olla, sin tapar.",
+          "fuego": "medio",
+          "temporizador_min": 8,
+          "senal": "Cebolla transparente y blanda"
         },
         {
-          "texto": "Apaga, añade el pimentón, remueve y echa el tomate."
+          "texto": "Apaga el fuego, echa el pimentón, remueve 10 segundos y añade el tomate.",
+          "truco": "Con el fuego apagado el pimentón no amarga"
         },
         {
-          "texto": "Añade las lentejas, el laurel y el agua. Cierra y cuenta desde que sube la presión.",
-          "temporizador_min": 15
+          "texto": "Añade las lentejas, el laurel y el agua. Cierra la olla.",
+          "fuego": "alto",
+          "senal": "Sube la válvula"
         },
         {
-          "texto": "Deja que baje la presión sola. Si siguen duras, 3–4 min más. Sal y vinagre al final."
+          "texto": "Baja el fuego cuando suba la presión y cuenta.",
+          "fuego": "medio-bajo",
+          "temporizador_min": 15,
+          "truco": "La otra vez, con 10–12 min se quedaron duras"
+        },
+        {
+          "texto": "Deja que la presión baje sola antes de abrir.",
+          "senal": "La válvula baja del todo"
+        },
+        {
+          "texto": "Prueba: si están duras, 3–4 min más con la olla destapada. Sal y vinagre al final.",
+          "senal": "Tiernas por dentro sin deshacerse"
         }
       ],
-      "notas": "Martes: tu comida. Jueves: tu táper y la comida de Ire.",
       "corto": "Lentejas"
     },
     "crema-puerro-calabacin": {
@@ -474,23 +562,34 @@
       "tiempo_min": 25,
       "kcal_racion": 110,
       "kcal_nota": "Solo la crema; +75 con un huevo duro, +110 con 40 g de jamón",
+      "utensilios": [
+        "Olla express",
+        "Batidora de mano",
+        "Cazo para apartar líquido"
+      ],
       "ingredientes": [
         {
           "cantidad": 2,
           "unidad": "ud",
           "nombre": "puerros",
+          "corte": "rodajas-finas",
+          "preparacion": "Solo la parte blanca y verde clara; lávalos bien abiertos, guardan tierra",
           "producto": "puerro"
         },
         {
           "cantidad": 2,
           "unidad": "ud",
           "nombre": "calabacines",
+          "corte": "trozos",
+          "preparacion": "Con piel",
           "producto": "calabacin"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "patata pequeña",
+          "corte": "dados",
+          "preparacion": "Pelada",
           "producto": "patata"
         },
         {
@@ -508,31 +607,43 @@
           "cantidad": 2,
           "unidad": "ud",
           "nombre": "quesitos light sin gluten",
-          "nota": "opcional",
+          "nota": "Opcional",
           "producto": "quesitos"
         },
         {
           "cantidad": null,
           "unidad": null,
           "nombre": "nuez moscada, sal y pimienta",
-          "nota": "al gusto",
           "escala": false
         }
       ],
+      "mise_en_place": [
+        "Lava y corta el puerro, el calabacín y la patata."
+      ],
       "pasos": [
         {
-          "texto": "Rehoga el puerro en la olla express con el aceite.",
-          "temporizador_min": 5
+          "texto": "Rehoga el puerro con el aceite en la olla.",
+          "fuego": "medio",
+          "temporizador_min": 5,
+          "senal": "Blando y transparente, sin dorarse"
         },
         {
-          "texto": "Añade el calabacín, la patata y el agua (a un tercio de las verduras). Cierra y cuenta desde que sube la presión.",
+          "texto": "Añade el calabacín, la patata y el agua. Debe llegar a un tercio de las verduras, sin cubrirlas.",
+          "truco": "El calabacín suelta mucha agua: si la cubres, queda aguada"
+        },
+        {
+          "texto": "Cierra y cuenta desde que sube la presión.",
+          "fuego": "medio-bajo",
           "temporizador_min": 6
         },
         {
-          "texto": "Deja que baje sola. Si hay mucho líquido, aparta un poco. Tritura con los quesitos y las especias."
+          "texto": "Deja que baje sola. Si hay mucho líquido, aparta un vaso antes de triturar."
+        },
+        {
+          "texto": "Tritura con los quesitos, nuez moscada, sal y pimienta. Añade del líquido apartado hasta la textura que te guste.",
+          "senal": "Cremosa y lisa, que nape la cuchara"
         }
       ],
-      "notas": "Martes con 2 huevos duros picados. Jueves con 80 g de jamón crujiente.",
       "corto": "Crema"
     },
     "ensalada-pasta-atun": {
@@ -540,6 +651,11 @@
       "raciones": 1,
       "tiempo_min": 15,
       "kcal_racion": 510,
+      "utensilios": [
+        "Cazo",
+        "Colador",
+        "Táper"
+      ],
       "ingredientes": [
         {
           "cantidad": 70,
@@ -551,31 +667,34 @@
           "cantidad": 1,
           "unidad": "lata",
           "nombre": "atún al natural",
+          "preparacion": "Escurrido",
           "producto": "atun"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "huevo duro",
+          "corte": "trozos",
           "producto": "huevos"
         },
         {
           "cantidad": 6,
           "unidad": "ud",
           "nombre": "cherrys",
+          "preparacion": "Partidos por la mitad",
           "producto": "cherrys"
         },
         {
           "cantidad": 2,
           "unidad": "cda",
           "nombre": "maíz",
+          "preparacion": "Escurrido",
           "producto": "maiz"
         },
         {
           "cantidad": null,
           "unidad": null,
           "nombre": "aceitunas",
-          "nota": "unas pocas",
           "escala": false,
           "producto": "aceitunas"
         },
@@ -583,22 +702,31 @@
           "cantidad": 1,
           "unidad": "cdta",
           "nombre": "aceite de oliva",
-          "nota": "aliño aparte"
+          "nota": "Aliño aparte"
         },
         {
           "cantidad": null,
           "unidad": null,
           "nombre": "vinagre y sal",
-          "nota": "al gusto",
+          "nota": "Aliño aparte",
           "escala": false
         }
       ],
+      "mise_en_place": [
+        "Pon agua a hervir con sal."
+      ],
       "pasos": [
         {
-          "texto": "Cuece la pasta según el paquete, enfríala con agua fría y escúrrela."
+          "texto": "Cuece la pasta según el paquete.",
+          "fuego": "alto",
+          "senal": "Al dente",
+          "truco": "La pasta sin gluten se pasa rápido: pruébala 1 min antes"
         },
         {
-          "texto": "Mézclala con el resto en el táper. El aliño, justo antes de comer."
+          "texto": "Escurre y enfría con agua fría para que no se pegue."
+        },
+        {
+          "texto": "Mezcla todo en el táper. Lleva el aliño aparte y échalo justo antes de comer."
         }
       ],
       "corto": "Ensalada de pasta"
@@ -608,29 +736,37 @@
       "raciones": 2,
       "tiempo_min": 20,
       "kcal_racion": 240,
+      "utensilios": [
+        "Airfryer",
+        "Sartén Mineral B"
+      ],
       "ingredientes": [
         {
           "cantidad": 300,
           "unidad": "g",
           "nombre": "filetes de pechuga de pavo",
+          "preparacion": "Descongelados en la nevera y secos",
           "producto": "pavo"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "pimiento rojo",
+          "corte": "tiras",
           "producto": "pimiento-rojo"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "pimiento verde",
+          "corte": "tiras",
           "producto": "pimiento-verde"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "cebolla",
+          "corte": "juliana",
           "producto": "cebolla"
         },
         {
@@ -642,27 +778,36 @@
           "cantidad": null,
           "unidad": null,
           "nombre": "ajo en polvo, orégano, sal y pimienta",
-          "nota": "al gusto",
           "escala": false
         },
         {
           "cantidad": 0.5,
           "unidad": "ud",
           "nombre": "limón",
-          "nota": "el zumo",
+          "nota": "El zumo, en el plato",
           "producto": "limon"
         }
       ],
+      "mise_en_place": [
+        "Corta los pimientos y la cebolla y mézclalos con el aceite y sal.",
+        "Sazona el pavo con ajo en polvo, orégano, sal y pimienta."
+      ],
       "pasos": [
         {
-          "texto": "Pimientos y cebolla en tiras con el aceite y sal, en la airfryer a 190 °C, agitando a mitad.",
-          "temporizador_min": 15
+          "texto": "Pimientos y cebolla a la airfryer a 190 °C, agitando a mitad.",
+          "utensilio": "Airfryer",
+          "temporizador_min": 15,
+          "senal": "Blandos y con bordes tostados"
         },
         {
-          "texto": "Mientras, el pavo a la plancha con las especias, 2–3 min por lado."
+          "texto": "Calienta la sartén y haz el pavo sin moverlo hasta darle la vuelta.",
+          "fuego": "medio-alto",
+          "temporizador_min": 5,
+          "senal": "Dorado por fuera y blanco por dentro",
+          "truco": "2–3 min por lado: el pavo se seca enseguida si te pasas"
         },
         {
-          "texto": "Sirve con los pimientos y unas gotas de limón."
+          "texto": "Sirve con los pimientos y unas gotas de limón en el plato."
         }
       ],
       "corto": "Pavo"
@@ -672,23 +817,31 @@
       "raciones": 2,
       "tiempo_min": 25,
       "kcal_racion": 380,
+      "utensilios": [
+        "Sartén Mineral B",
+        "Bol para la salsa"
+      ],
       "ingredientes": [
         {
           "cantidad": 300,
           "unidad": "g",
-          "nombre": "pechuga de pollo en tiras",
+          "nombre": "pechuga de pollo",
+          "corte": "tiras",
+          "preparacion": "Descongelada en la nevera y seca",
           "producto": "pollo-tiras"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "pimiento rojo",
+          "corte": "juliana",
           "producto": "pimiento-rojo"
         },
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "cebolla",
+          "corte": "juliana",
           "producto": "cebolla"
         },
         {
@@ -700,14 +853,13 @@
           "cantidad": null,
           "unidad": null,
           "nombre": "comino (una pizca), ajo en polvo, orégano y sal",
-          "nota": "al gusto",
           "escala": false
         },
         {
           "cantidad": 0.5,
           "unidad": "ud",
           "nombre": "lima",
-          "nota": "el zumo",
+          "nota": "El zumo",
           "producto": "lima"
         },
         {
@@ -720,8 +872,8 @@
         {
           "cantidad": null,
           "unidad": null,
-          "nombre": "lechuga en tiras y cherrys picados",
-          "nota": "al gusto",
+          "nombre": "lechuga y cherrys",
+          "preparacion": "Lechuga en juliana, cherrys en cuartos",
           "escala": false,
           "producto": [
             "lechuga",
@@ -732,27 +884,37 @@
           "cantidad": 100,
           "unidad": "g",
           "nombre": "yogur griego ligero",
-          "nota": "para la salsa, con lima y sal",
+          "nota": "Salsa, con lima y sal",
           "producto": "yogur"
         }
       ],
+      "mise_en_place": [
+        "Mezcla el pollo con las especias y la mitad de la lima (máximo 1 hora antes).",
+        "Corta el pimiento, la cebolla, la lechuga y los cherrys.",
+        "Prepara la salsa de yogur con el resto de la lima y sal."
+      ],
       "pasos": [
         {
-          "texto": "Mezcla el pollo con las especias y la lima."
-        },
-        {
-          "texto": "Saltea el pimiento y la cebolla a fuego fuerte con unas gotas de aceite.",
-          "temporizador_min": 5
+          "texto": "Saltea el pimiento y la cebolla con unas gotas de aceite.",
+          "fuego": "alto",
+          "temporizador_min": 5,
+          "senal": "Blandos con bordes tostados"
         },
         {
           "texto": "Añade el pollo y saltea.",
-          "temporizador_min": 6
+          "fuego": "alto",
+          "temporizador_min": 6,
+          "senal": "Dorado y hecho por dentro"
         },
         {
-          "texto": "Calienta las tortillas en la sartén seca, 30 segundos por lado."
+          "texto": "Calienta las tortillas en otra sartén sin aceite, 30 segundos por lado.",
+          "fuego": "medio",
+          "temporizador_min": 1,
+          "senal": "Flexibles y con alguna mancha tostada",
+          "truco": "Tápalas con un paño para que no se sequen"
         },
         {
-          "texto": "Rellena con el pollo, la lechuga, los cherrys y la salsa de yogur."
+          "texto": "Rellena con el pollo, la lechuga, los cherrys y la salsa."
         }
       ],
       "corto": "Fajitas"
@@ -762,12 +924,17 @@
       "raciones": 2,
       "tiempo_min": 15,
       "kcal_racion": 220,
+      "utensilios": [
+        "Sartén Mineral B",
+        "Bol para batir"
+      ],
       "ingredientes": [
         {
           "cantidad": 1,
           "unidad": "ud",
           "nombre": "calabacín",
-          "nota": "en dados pequeños",
+          "corte": "dados-pequenos",
+          "preparacion": "Con piel",
           "producto": "calabacin"
         },
         {
@@ -781,6 +948,7 @@
           "cantidad": 8,
           "unidad": "ud",
           "nombre": "cherrys",
+          "preparacion": "Partidos por la mitad",
           "producto": "cherrys"
         },
         {
@@ -792,20 +960,35 @@
           "cantidad": null,
           "unidad": null,
           "nombre": "sal, pimienta y orégano",
-          "nota": "al gusto",
           "escala": false
         }
       ],
+      "mise_en_place": [
+        "Corta el calabacín y los cherrys.",
+        "Bate los huevos con una pizca de sal."
+      ],
       "pasos": [
         {
-          "texto": "Saltea el calabacín con el aceite y sal a fuego medio-alto hasta que se dore.",
-          "temporizador_min": 6
+          "texto": "Saltea el calabacín con el aceite y una pizca de sal.",
+          "fuego": "medio-alto",
+          "temporizador_min": 6,
+          "senal": "Dorado por fuera y tierno"
         },
         {
-          "texto": "Añade los cherrys 1 min."
+          "texto": "Añade los cherrys.",
+          "fuego": "medio",
+          "temporizador_min": 1,
+          "senal": "Empiezan a arrugarse"
         },
         {
-          "texto": "Baja el fuego, echa los huevos batidos y remueve hasta que cuajen. Pimienta y orégano."
+          "texto": "Baja el fuego, echa los huevos y remueve despacio con espátula.",
+          "fuego": "bajo",
+          "temporizador_min": 2,
+          "senal": "Cuajado pero todavía jugoso y brillante",
+          "truco": "Aparta del fuego un poco antes: el calor residual lo termina"
+        },
+        {
+          "texto": "Termina con pimienta y orégano."
         }
       ],
       "corto": "Revuelto"
@@ -815,18 +998,28 @@
       "raciones": 2,
       "tiempo_min": 30,
       "kcal_racion": 470,
+      "utensilios": [
+        "Olla grande para el arroz",
+        "Cazo para las judías",
+        "Sartén Mineral B",
+        "Colador",
+        "Vaso para la salsa"
+      ],
       "ingredientes": [
         {
           "cantidad": 270,
           "unidad": "g",
-          "nombre": "pollo en dados",
+          "nombre": "pollo",
+          "corte": "dados",
+          "preparacion": "Seco con papel de cocina; aparta otros 130 g crudos para el lunes",
           "producto": "pollo-dados"
         },
         {
           "cantidad": 180,
           "unidad": "g",
           "nombre": "arroz",
-          "nota": "cuece todo: 60 g son para el bowl del lunes",
+          "preparacion": "Lavado en colador hasta que el agua salga casi transparente",
+          "nota": "Cuece todo: 60 g son para el bowl del lunes",
           "escala": false,
           "producto": "arroz"
         },
@@ -834,6 +1027,8 @@
           "cantidad": 150,
           "unidad": "g",
           "nombre": "judías verdes",
+          "corte": "trozos",
+          "preparacion": "Sin puntas, en trozos de 3–4 cm",
           "producto": "judias"
         },
         {
@@ -852,7 +1047,7 @@
           "cantidad": 1,
           "unidad": "diente",
           "nombre": "ajo",
-          "nota": "rallado",
+          "corte": "rallado",
           "producto": "ajo"
         },
         {
@@ -865,12 +1060,14 @@
           "cantidad": 1,
           "unidad": "cdta",
           "nombre": "maicena",
-          "nota": "disuelta en 3 cda de agua",
+          "preparacion": "Disuelta en 3 cucharadas de agua fría",
           "producto": "maicena"
         },
         {
+          "cantidad": null,
+          "unidad": null,
           "nombre": "lima o vinagre",
-          "nota": "unas gotas",
+          "nota": "Unas gotas",
           "escala": false,
           "producto": "lima"
         },
@@ -880,34 +1077,55 @@
           "nombre": "aceite de oliva"
         },
         {
+          "cantidad": null,
+          "unidad": null,
           "nombre": "sésamo",
-          "nota": "opcional",
+          "nota": "Opcional",
           "escala": false,
           "producto": "sesamo"
         }
       ],
+      "mise_en_place": [
+        "Pon a hervir 1,5–2 l de agua con sal para el arroz y otro cazo para las judías.",
+        "Lava el arroz.",
+        "Corta el pollo en dados de 2 cm y sécalo.",
+        "Mezcla la salsa en un vaso: tamari, miel, ajo, jengibre, maicena disuelta y lima."
+      ],
       "pasos": [
         {
-          "texto": "Cuece todo el arroz. Escurre y guarda un tercio en táper para el lunes.",
-          "temporizador_min": 18
+          "texto": "Echa el arroz al agua hirviendo con sal.",
+          "fuego": "alto",
+          "temporizador_min": 16,
+          "senal": "Grano tierno pero entero al morderlo",
+          "truco": "Mucha agua, como la pasta; luego se escurre"
         },
         {
-          "texto": "Cuece las judías troceadas, escúrrelas y saltéalas 2 min con ajo.",
-          "temporizador_min": 8
+          "texto": "Mientras, cuece las judías en agua hirviendo con sal.",
+          "fuego": "alto",
+          "temporizador_min": 8,
+          "senal": "Se doblan un poco pero siguen verdes y firmes"
         },
         {
-          "texto": "Mezcla la salsa: tamari, miel, ajo, jengibre, maicena con agua y lima."
+          "texto": "Escurre el arroz y las judías. Guarda un tercio del arroz en un táper para el lunes."
         },
         {
-          "texto": "Dora el pollo con el aceite a fuego fuerte hasta que esté hecho.",
-          "temporizador_min": 6
+          "texto": "Calienta la sartén con el aceite y dora el pollo extendido, sin amontonar.",
+          "fuego": "medio-alto",
+          "temporizador_min": 6,
+          "senal": "Dorado por fuera y blanco por dentro al partir un trozo",
+          "truco": "No lo muevas el primer minuto para que se dore"
         },
         {
-          "texto": "Echa la salsa y remueve hasta que espese y el pollo brille.",
-          "temporizador_min": 2
+          "texto": "Remueve la salsa (la maicena se va al fondo) y échala sobre el pollo. Remueve.",
+          "fuego": "medio",
+          "temporizador_min": 2,
+          "senal": "La salsa espesa y el pollo queda brillante y glaseado"
         },
         {
-          "texto": "Sirve sobre el arroz con las judías y el sésamo."
+          "texto": "Saltea las judías 1 min en la misma sartén para que cojan un poco de salsa."
+        },
+        {
+          "texto": "Sirve el arroz con el pollo por encima, las judías al lado y sésamo."
         }
       ],
       "corto": "Teriyaki"
@@ -917,48 +1135,63 @@
       "raciones": 1,
       "tiempo_min": 15,
       "kcal_racion": 450,
+      "utensilios": [
+        "Sartén Mineral B",
+        "Bol pequeño para la salsa"
+      ],
       "ingredientes": [
         {
           "cantidad": 130,
           "unidad": "g",
-          "nombre": "pollo en dados",
-          "nota": "apartado el domingo",
+          "nombre": "pollo",
+          "corte": "dados",
+          "preparacion": "El que apartaste crudo el domingo; sécalo",
           "producto": "pollo-dados"
         },
         {
           "cantidad": 150,
           "unidad": "g",
           "nombre": "arroz cocido",
-          "nota": "del domingo"
+          "nota": "Del domingo"
         },
         {
           "cantidad": 0.5,
           "unidad": "ud",
           "nombre": "pimiento rojo",
-          "nota": "en tiras",
+          "corte": "juliana",
           "producto": "pimiento-rojo"
         },
         {
           "cantidad": 6,
           "unidad": "ud",
           "nombre": "cherrys",
+          "preparacion": "Partidos por la mitad",
           "producto": "cherrys"
         },
         {
           "cantidad": 1,
           "unidad": "cdta",
-          "nombre": "pimentón"
+          "nombre": "pimentón dulce"
         },
         {
-          "nombre": "comino (pizca), ajo en polvo, orégano, sal y limón",
-          "nota": "al gusto",
+          "cantidad": null,
+          "unidad": null,
+          "nombre": "comino (una pizca), ajo en polvo, orégano y sal",
           "escala": false
+        },
+        {
+          "cantidad": null,
+          "unidad": null,
+          "nombre": "zumo de limón",
+          "nota": "Unas gotas para el pollo",
+          "escala": false,
+          "producto": "limon"
         },
         {
           "cantidad": 2,
           "unidad": "cda",
           "nombre": "yogur griego ligero",
-          "nota": "salsa",
+          "nota": "Para la salsa",
           "producto": "yogur",
           "factor_compra": 15
         },
@@ -966,17 +1199,17 @@
           "cantidad": 0.5,
           "unidad": "diente",
           "nombre": "ajo",
-          "nota": "rallado, para la salsa",
+          "corte": "rallado",
+          "nota": "Para la salsa",
           "producto": "ajo"
         },
         {
-          "nombre": "perejil y limón",
-          "nota": "para la salsa",
+          "cantidad": null,
+          "unidad": null,
+          "nombre": "perejil fresco",
+          "corte": "picado",
           "escala": false,
-          "producto": [
-            "perejil",
-            "limon"
-          ]
+          "producto": "perejil"
         },
         {
           "cantidad": 1,
@@ -984,20 +1217,29 @@
           "nombre": "aceite de oliva"
         }
       ],
+      "mise_en_place": [
+        "Mezcla el pollo con el pimentón, el comino, el ajo en polvo, el orégano, la sal y el limón.",
+        "Prepara la salsa: yogur, ajo rallado, unas gotas de limón, sal y perejil.",
+        "Corta el pimiento y los cherrys."
+      ],
       "pasos": [
         {
-          "texto": "Saltea el pimiento y apártalo.",
-          "temporizador_min": 4
+          "texto": "Saltea el pimiento con la mitad del aceite y apártalo.",
+          "fuego": "medio-alto",
+          "temporizador_min": 4,
+          "senal": "Blando y con algún borde tostado"
         },
         {
-          "texto": "Haz el pollo con sus especias a fuego fuerte.",
-          "temporizador_min": 6
+          "texto": "Dora el pollo con el resto del aceite.",
+          "fuego": "medio-alto",
+          "temporizador_min": 6,
+          "senal": "Dorado por fuera, blanco por dentro"
         },
         {
-          "texto": "Mezcla la salsa de yogur, ajo, limón, sal y perejil."
+          "texto": "Calienta el arroz 1 min en el microondas con una cucharadita de agua."
         },
         {
-          "texto": "Calienta el arroz, monta el bowl con el pollo, el pimiento y los cherrys, y echa la salsa."
+          "texto": "Monta el bowl: arroz, pollo, pimiento y cherrys, y la salsa por encima."
         }
       ],
       "corto": "Bowl kebab"
@@ -1058,6 +1300,75 @@
       ]
     }
   ],
+  "glosario": {
+    "juliana": {
+      "nombre": "Juliana",
+      "descripcion": "Tiras finas y largas, de unos 3–4 mm de grosor y 4–5 cm de largo."
+    },
+    "brunoise": {
+      "nombre": "Picado fino (brunoise)",
+      "descripcion": "Dados muy pequeños, de 2–3 mm. Primero en juliana fina y luego cortando las tiras de través."
+    },
+    "dados": {
+      "nombre": "Dados",
+      "descripcion": "Cubos de aproximadamente 1–1,5 cm de lado."
+    },
+    "dados-pequenos": {
+      "nombre": "Dados pequeños",
+      "descripcion": "Cubos de unos 5–7 mm."
+    },
+    "rodajas-finas": {
+      "nombre": "Rodajas finas",
+      "descripcion": "Rodajas de 2–3 mm de grosor."
+    },
+    "laminas": {
+      "nombre": "Láminas",
+      "descripcion": "Cortes finos a lo largo, como de 1–2 mm (típico del ajo)."
+    },
+    "arbolitos": {
+      "nombre": "Arbolitos",
+      "descripcion": "Ramilletes del brócoli del tamaño de un bocado. Separa cortando por el tallo de cada ramillete, no por la flor."
+    },
+    "tiras": {
+      "nombre": "Tiras",
+      "descripcion": "Bastones de aproximadamente 1 cm de ancho."
+    },
+    "rallado": {
+      "nombre": "Rallado",
+      "descripcion": "Pasado por el rallador fino. Para el tomate, por el lado grueso y se tira la piel."
+    },
+    "espaguetis": {
+      "nombre": "Espaguetis de verdura",
+      "descripcion": "Tiras largas y finas como tallarines, con espiralizador o con un pelador a lo largo."
+    },
+    "trozos": {
+      "nombre": "Trozos",
+      "descripcion": "Trozos irregulares de 2–3 cm."
+    },
+    "picado": {
+      "nombre": "Picado",
+      "descripcion": "Cortado fino con cuchillo, sin necesidad de que sea uniforme (hierbas, ajo)."
+    }
+  },
+  "cocina": {
+    "equipo": [
+      "Airfryer",
+      "Olla express",
+      "Sartenes de hierro De Buyer Mineral B",
+      "Cazo/olla para hervir"
+    ],
+    "sin": [
+      "Horno"
+    ],
+    "trucos_generales": [
+      "Sartén de hierro: calienta 2–3 min a fuego medio antes del aceite; el aceite tiene que brillar sin humear. Si humea, aparta del fuego unos segundos.",
+      "Lo que se pone en la sartén no se mueve hasta que se suelta solo.",
+      "Sartén de hierro recién curada: evita agua, tomate, vinagre y limón dentro de la sartén hasta que lleve varios usos.",
+      "Seca bien todo lo que vaya a dorarse (carne, gambas, garbanzos, patatas): húmedo no se dora.",
+      "Olla express: nunca más de 2/3 llena y deja que baje la presión sola.",
+      "Yogur en caliente: fuera del fuego, templado antes con un poco de salsa, y sin volver a hervir."
+    ]
+  },
   "productos": {
     "pollo-dados": {
       "seccion": "Carnicería",
@@ -1151,9 +1462,8 @@
     },
     "brocoli": {
       "seccion": "Mercadona · Verdura y fruta",
-      "unidad": "ud",
-      "nombre": "brócoli pequeño",
-      "plural": "brócolis pequeños"
+      "unidad": "g",
+      "nombre": "brócoli"
     },
     "judias": {
       "seccion": "Mercadona · Verdura y fruta",
