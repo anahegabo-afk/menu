@@ -613,5 +613,6 @@ function findChef(n){
   else{chefWait=false;if(route==='chef')render()}
 }
 findChef(0);
-try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{});
+  let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done&&!cook){done=true;location.reload()}})}}catch(e){}
 }
